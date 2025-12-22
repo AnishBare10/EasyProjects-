@@ -3,5 +3,5 @@
 This project focuses on "UI/UX optimization" and client-side interactivity using core web technologies.
 
 
-**Healthcare Appointment System** - Healthcare Appointment System is a web-based application designed to simplify the process of booking medical appointments. It provides a seamless interface for patients to schedule appointments with doctors, view booked appointments, and receive reminders.
+**Healthcare Appointment System** - The "Healthcare Appointment System" is a web-based application designed to simplify the process of booking medical appointments. It provides a seamless interface for patients to schedule appointments with doctors, view booked appointments, and receive reminders.
 This project focuses on user-friendly design, calendar-based scheduling, and efficient appointment management using front-end web technologies.

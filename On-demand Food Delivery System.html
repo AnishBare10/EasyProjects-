@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On-Demand Food Delivery System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f6f6f6; }
+    header { background: #ff5722; color: #fff; padding: 15px; text-align: center; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 15px; }
+    .menu, .cart, .tracking { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h2 { margin-bottom: 10px; }
+    .food-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+    .food-item button { background: #ff5722; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
+    .food-item button:hover { background: #e64a19; }
+    .cart ul { list-style: none; margin-bottom: 10px; }
+    .cart li { margin-bottom: 5px; }
+    .place-order { width: 100%; padding: 10px; background: green; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    .status { display: flex; justify-content: space-between; margin-top: 15px; }
+    .step { flex: 1; text-align: center; padding: 10px; border-radius: 5px; background: #ddd; margin: 0 5px; }
+    .step.active { background: #ff5722; color: #fff; }
+    footer { text-align: center; padding: 10px; color: #777; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FoodieNow – On-Demand Food Delivery</h1>
+    <p>Order your favorite food anytime, anywhere</p>
+  </header>
+
+  <div class="container">
+    <div class="menu">
+      <h2>Menu</h2>
+      <div class="food-item">
+        <span>🍕 Pizza - ₹250</span>
+        <button onclick="addToCart('Pizza',250)">Add</button>
+      </div>
+      <div class="food-item">
+        <span>🍔 Burger - ₹150</span>
+        <button onclick="addToCart('Burger',150)">Add</button>
+      </div>
+      <div class="food-item">
+        <span>🍝 Pasta - ₹200</span>
+        <button onclick="addToCart('Pasta',200)">Add</button>
+      </div>
+      <div class="food-item">
+        <span>🥗 Salad - ₹120</span>
+        <button onclick="addToCart('Salad',120)">Add</button>
+      </div>
+    </div>
+
+    <div class="cart">
+      <h2>Your Cart</h2>
+      <ul id="cartItems"></ul>
+      <p><strong>Total: ₹<span id="total">0</span></strong></p>
+      <button class="place-order" onclick="placeOrder()">Place Order</button>
+    </div>
+
+    <div class="tracking">
+      <h2>Delivery Tracking</h2>
+      <div class="status">
+        <div class="step" id="step1">Order Placed</div>
+        <div class="step" id="step2">Preparing</div>
+        <div class="step" id="step3">Out for Delivery</div>
+        <div class="step" id="step4">Delivered</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 FoodieNow </p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      total += price;
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = '';
+      cart.forEach(c => {
+        const li = document.createElement('li');
+        li.textContent = `${c.item} - ₹${c.price}`;
+        cartItems.appendChild(li);
+      });
+      document.getElementById('total').textContent = total;
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert('Order placed successfully!');
+      startTracking();
+    }
+
+    function startTracking() {
+      const steps = ['step1','step2','step3','step4'];
+      let index = 0;
+      const interval = setInterval(() => {
+        if (index < steps.length) {
+          document.getElementById(steps[index]).classList.add('active');
+          index++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
